@@ -7,7 +7,7 @@
 - [Макеты и UI-кит в Figma](https://www.figma.com/design/ePDVXSyIm70YI0V4hc2h7i?node-id=1-25)
 - [Исходники на GitHub](https://github.com/BloodyDoc21/ux-ui-lab18-game-compass)
 - [Код интерактивной презентации](public/presentation.html) и [план защиты на 8 минут](defense.md).
-- Сайт: адрес будет добавлен после проверки публикации. Презентация открывается на том же сайте по пути `/presentation.html`.
+- [Открыть каталог](https://lucent-starlight-efc801.netlify.app/) и [интерактивную презентацию](https://lucent-starlight-efc801.netlify.app/presentation.html).
 
 ## Запуск
 

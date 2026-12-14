@@ -1,0 +1,8 @@
+[
+{"id":1,"slug":"hades","title":"Hades","genre":"Рогалик","summary":"Рогалик об очередной попытке вырваться из подземного мира.","platform":"PC и консоли","motif":"ember"},
+{"id":2,"slug":"hollow-knight","title":"Hollow Knight","genre":"Метроидвания","summary":"Исследование подземного королевства, новые способности и скрытые маршруты.","platform":"PC и консоли","motif":"night"},
+{"id":3,"slug":"portal-2","title":"Portal 2","genre":"Головоломка","summary":"Порталы меняют пространство и позволяют решать задачи испытательных камер.","platform":"PC и консоли","motif":"orbit"},
+{"id":4,"slug":"stardew-valley","title":"Stardew Valley","genre":"Симулятор","summary":"Уход за фермой, знакомство с жителями долины и работа в своём темпе.","platform":"PC и консоли","motif":"garden"},
+{"id":5,"slug":"celeste","title":"Celeste","genre":"Платформер","summary":"Точный платформер о восхождении на гору, с короткими попытками и контрольными точками.","platform":"PC и консоли","motif":"ice"},
+{"id":6,"slug":"slay-the-spire","title":"Slay the Spire","genre":"Рогалик","summary":"Карточные бои и сбор колоды, которая меняется во время каждого восхождения.","platform":"PC и консоли","motif":"spire"}
+]

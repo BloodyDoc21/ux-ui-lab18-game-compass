@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Игровой компас: каталог игр по жанрам, карточки и локальная подборка избранного."
+    />
+    <title>Игровой компас</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Перейти к содержанию</a>
+    <header class="header">
+      <div class="wrap header__inner">
+        <a class="header__brand" href="#/">Игровой компас</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav__link" data-route="home" href="#/">Главная</a
+          ><a class="nav__link" data-route="catalog" href="#/catalog">Каталог</a
+          ><a class="nav__link" data-route="saved" href="#/saved"
+            >Избранное
+            <span class="nav__count" id="saved-count" aria-hidden="true"
+              >0</span
+            ></a
+          ><a class="nav__link" data-route="settings" href="#/settings"
+            >Настройки</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="wrap" tabindex="-1">
+      <h1>Игровой компас</h1>
+      <p role="status">Загрузка приложения…</p>
+    </main>
+    <footer class="wrap footer">
+      Учебный проект. Избранное остаётся в этом браузере.
+      <a
+        id="rawg-credit"
+        hidden
+        href="https://rawg.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Данные: RAWG</a
+      >
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

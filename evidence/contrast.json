@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "light",
+    "fore": "text",
+    "back": "bg",
+    "fg": "#172f32",
+    "bg": "#f4f3e8",
+    "ratio": 12.65
+  },
+  {
+    "mode": "light",
+    "fore": "text",
+    "back": "surface",
+    "fg": "#172f32",
+    "bg": "#fffefa",
+    "ratio": 13.97
+  },
+  {
+    "mode": "light",
+    "fore": "text",
+    "back": "more",
+    "fg": "#172f32",
+    "bg": "#e6edda",
+    "ratio": 11.75
+  },
+  {
+    "mode": "light",
+    "fore": "muted",
+    "back": "bg",
+    "fg": "#465e5f",
+    "bg": "#f4f3e8",
+    "ratio": 6.22
+  },
+  {
+    "mode": "light",
+    "fore": "muted",
+    "back": "surface",
+    "fg": "#465e5f",
+    "bg": "#fffefa",
+    "ratio": 6.88
+  },
+  {
+    "mode": "light",
+    "fore": "muted",
+    "back": "more",
+    "fg": "#465e5f",
+    "bg": "#e6edda",
+    "ratio": 5.78
+  },
+  {
+    "mode": "light",
+    "fore": "on",
+    "back": "primary",
+    "fg": "#fffefa",
+    "bg": "#15574a",
+    "ratio": 8.34
+  },
+  {
+    "mode": "light",
+    "fore": "on",
+    "back": "pressed",
+    "fg": "#fffefa",
+    "bg": "#0d453a",
+    "ratio": 10.78
+  },
+  {
+    "mode": "light",
+    "fore": "danger",
+    "back": "surface",
+    "fg": "#9a2533",
+    "bg": "#fffefa",
+    "ratio": 7.75
+  },
+  {
+    "mode": "dark",
+    "fore": "text",
+    "back": "bg",
+    "fg": "#eff4fa",
+    "bg": "#101926",
+    "ratio": 15.97
+  },
+  {
+    "mode": "dark",
+    "fore": "text",
+    "back": "surface",
+    "fg": "#eff4fa",
+    "bg": "#182539",
+    "ratio": 13.94
+  },
+  {
+    "mode": "dark",
+    "fore": "text",
+    "back": "more",
+    "fg": "#eff4fa",
+    "bg": "#21324a",
+    "ratio": 11.72
+  },
+  {
+    "mode": "dark",
+    "fore": "muted",
+    "back": "bg",
+    "fg": "#b3c5d9",
+    "bg": "#101926",
+    "ratio": 10.01
+  },
+  {
+    "mode": "dark",
+    "fore": "muted",
+    "back": "surface",
+    "fg": "#b3c5d9",
+    "bg": "#182539",
+    "ratio": 8.74
+  },
+  {
+    "mode": "dark",
+    "fore": "muted",
+    "back": "more",
+    "fg": "#b3c5d9",
+    "bg": "#21324a",
+    "ratio": 7.35
+  },
+  {
+    "mode": "dark",
+    "fore": "on",
+    "back": "primary",
+    "fg": "#142b25",
+    "bg": "#9aefbf",
+    "ratio": 11.04
+  },
+  {
+    "mode": "dark",
+    "fore": "on",
+    "back": "pressed",
+    "fg": "#142b25",
+    "bg": "#73d39e",
+    "ratio": 8.23
+  },
+  {
+    "mode": "dark",
+    "fore": "danger",
+    "back": "surface",
+    "fg": "#ffbdca",
+    "bg": "#182539",
+    "ratio": 9.82
+  }
+]

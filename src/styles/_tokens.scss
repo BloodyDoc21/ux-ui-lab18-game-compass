@@ -1,0 +1,40 @@
+:root {
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 12px;
+  --space-l: 16px;
+  --space-xl: 24px;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 16px;
+  --radius-xl: 18px;
+  --radius-pill: 99px;
+  --control-height: 44px;
+
+  --bg: #101926;
+  --surface: #182539;
+  --more: #21324a;
+  --text: #eff4fa;
+  --muted: #b3c5d9;
+  --primary: #9aefbf;
+  --pressed: #73d39e;
+  --on: #142b25;
+  --border: #5d718d;
+  --focus: #f5dc8f;
+  --danger: #ffbdca;
+  --shadow: 0 10px 24px #060f2094;
+}
+[data-theme="light"] {
+  --bg: #f4f3e8;
+  --surface: #fffefa;
+  --more: #e6edda;
+  --text: #172f32;
+  --muted: #465e5f;
+  --primary: #15574a;
+  --pressed: #0d453a;
+  --on: #fffefa;
+  --border: #71877c;
+  --focus: #216e5b;
+  --danger: #9a2533;
+  --shadow: 0 10px 24px #0a362d1a;
+}

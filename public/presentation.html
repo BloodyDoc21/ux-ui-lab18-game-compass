@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Игровой компас | Демонстрация</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #101926;
+        --panel: #182539;
+        --ink: #eff4fa;
+        --sub: #b3c5d9;
+        --mint: #9aefbf;
+        --line: #5d718d;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          17px/1.53 Inter,
+          system-ui,
+          sans-serif;
+      }
+      body > header,
+      nav,
+      main,
+      footer {
+        max-width: 1760px;
+        margin: auto;
+        padding-inline: 3.3vw;
+      }
+      body > header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      body > header {
+        padding-block: 1.55rem 1rem;
+      }
+      body > header strong {
+        font-size: clamp(1.3rem, 2.1vw, 2rem);
+        letter-spacing: -0.03em;
+      }
+      a {
+        color: var(--mint);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: white;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1rem;
+      }
+      button {
+        color: var(--ink);
+        font: inherit;
+        background: var(--bg);
+        border: 1px solid transparent;
+        padding: 8px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button:hover,
+      button[aria-current] {
+        background: var(--panel);
+        border-color: var(--line);
+      }
+      button[aria-current] {
+        color: var(--mint);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) minmax(0, 2.5fr);
+        gap: 3vw;
+        padding-block: 2rem 1rem;
+      }
+      h1 {
+        font-size: clamp(1.65rem, 2.5vw, 3.8rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 1.1rem 0 1.6rem;
+        overflow-wrap: anywhere;
+      }
+      article p {
+        max-width: 43ch;
+        color: var(--sub);
+        margin: 0.8rem 0 1.3rem;
+      }
+      article p:first-child {
+        color: var(--mint);
+        font-size: 0.87rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 0.2rem;
+      }
+      #demo {
+        min-height: 340px;
+      }
+      iframe,
+      img {
+        border: 1px solid var(--line);
+        width: 100%;
+        height: clamp(520px, calc(100vh - 270px), 1140px);
+        display: block;
+        object-fit: contain;
+        object-position: center top;
+        background: var(--bg);
+      }
+      img {
+        border: none;
+      }
+      footer {
+        padding-bottom: 1.5rem;
+        color: var(--sub);
+      }
+      footer button {
+        border-color: var(--line);
+      }
+      #next {
+        font-weight: bold;
+        background: var(--mint);
+        color: #142b25;
+        border-color: transparent;
+      }
+      #next:hover {
+        background: #73d39e;
+      }
+      :focus-visible {
+        outline: 3px solid #f5dc8f;
+        outline-offset: 3px;
+      }
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          padding-block: 1.2rem;
+        }
+        article p {
+          max-width: none;
+        }
+        h1 {
+          margin: 0.5rem 0 0.7rem;
+        }
+        #demo {
+          min-height: 0;
+        }
+        img {
+          height: auto;
+        }
+        button {
+          padding: 7px 9px;
+        }
+        body {
+          font-size: 16px;
+        }
+        iframe {
+          height: 80vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Игровой компас</strong
+      ><a href="./" target="_blank" rel="noopener">Открыть приложение</a>
+    </header>
+    <nav aria-label="Разделы демонстрации"></nav>
+    <main>
+      <article aria-live="polite">
+        <p id="kicker"></p>
+        <h1></h1>
+        <p id="intro"></p>
+        <p id="example"></p>
+        <a id="zoom" href="" target="_blank" rel="noopener">Открыть крупнее</a>
+      </article>
+      <div id="demo"></div>
+    </main>
+    <footer>
+      <button id="prev" type="button">Назад</button><span id="counter"></span
+      ><button id="next" type="button">Далее</button>
+    </footer>
+    <script>
+      const chapters = [
+        [
+          "Задача",
+          "Для кого этот каталог?",
+          "Игрок знает, что хочет попробовать рогалик, но ещё не выбрал игру. Каталог позволяет сравнить варианты и отложить понравившиеся без регистрации.",
+          "В окне приложения можно открыть каталог, выбрать жанр и перейти к описанию по названию игры.",
+          "./#/",
+          "Стартовая страница",
+        ],
+        [
+          "Макет",
+          "Пять экранов в Figma",
+          "Главная ведёт в каталог. Из каталога можно перейти в карточку игры и сохранить её в избранном. Для выбора темы есть отдельный экран.",
+          "В UI-ките восемь компонентов. Зелёная кнопка обозначает основное действие, а контурная оставляет пользователя в текущем разделе.",
+          "demo/figma.png",
+          "Обзор макетов главной, каталога, карточки игры, настроек и избранного",
+        ],
+        [
+          "Поиск",
+          "Как отобрать одну игру",
+          "Фильтры работают вместе. В локальном наборе шесть игр. Жанр «Рогалик» оставляет две: Hades и Slay the Spire.",
+          "Выберите «Рогалик» и введите Hades. Замените запрос на Portal: выдача опустеет, потому что у игры другой жанр. «Сбросить» вернёт все шесть игр.",
+          "./#/catalog",
+          "Каталог с поиском и выбором жанра",
+        ],
+        [
+          "Избранное",
+          "Как вернуться к игре",
+          "У каждой игры есть жанр, описание и список платформ. Добавленная игра остаётся в этом браузере после перезагрузки.",
+          "Добавьте Hades в избранное. Откройте «Избранное» и обновите страницу приложения. На другом устройстве список не появится: данные хранятся в localStorage.",
+          "./#/game/hades",
+          "Карточка Hades с кнопкой сохранения",
+        ],
+        [
+          "Данные",
+          "Что происходит при сбое",
+          "TypeScript задаёт поля игры, а клиент проверяет фактический ответ Fetch. Список загружается из JSON. Можно подключить RAWG через серверную функцию.",
+          "Во время загрузки появляется сообщение. При успехе видны игры, при пустом поиске видна подсказка. На снимке показана четвёртая ситуация: имитация HTTP 503 и кнопка повторной загрузки.",
+          "demo/error.png",
+          "Сообщение об ошибке и кнопка «Повторить» при моделировании HTTP 503",
+        ],
+        [
+          "Качество",
+          "Локальная проверка",
+          "Каталог набрал 100 из 100 по обоим показателям Lighthouse: производительность и доступность. Минимальный контраст среди 18 проверенных пар составил 5,78:1.",
+          "Отдельно проверены все пять экранов на шести ширинах от 320 до 1120 пикселей. Tab открывает ссылку пропуска меню. Если в системе отключена анимация, карточки появляются сразу.",
+          "demo/lighthouse.png",
+          "Отчёт Lighthouse мобильного профиля локального каталога",
+        ],
+        [
+          "Итог",
+          "Что работает без аккаунта",
+          "В одном браузере сохраняются два выбора: игры и цветовая тема. Установка приложения и вход не нужны.",
+          "Смените тему. Вернитесь к каталогу и проверьте, как меняется оформление карточек. Следующий шаг для развития проекта: синхронизация подборок между устройствами.",
+          "./#/settings",
+          "Настройки светлой и тёмной темы",
+        ],
+      ];
+      const find = (s) => document.querySelector(s),
+        go = (i) => (location.hash = String(i + 1));
+      let index = 0;
+      chapters.forEach(([label], i) => {
+        const a = document.createElement("button");
+        a.type = "button";
+        a.textContent = label;
+        a.onclick = () => go(i);
+        find("nav").append(a);
+      });
+      function show() {
+        const n = Number(location.hash.slice(1));
+        index =
+          Number.isInteger(n) && n >= 1 && n <= chapters.length ? n - 1 : 0;
+        const [label, title, intro, example, src, alt] = chapters[index];
+        find("#kicker").textContent = label;
+        find("h1").textContent = title;
+        find("#intro").textContent = intro;
+        find("#example").textContent = example;
+        const visual = src.endsWith(".png");
+        const el = document.createElement(visual ? "img" : "iframe");
+        el.src = src;
+        if (visual) el.alt = alt;
+        else el.title = alt;
+        find("#demo").replaceChildren(el);
+        find("#zoom").href = src;
+        find("#zoom").textContent = visual
+          ? "Открыть снимок крупнее"
+          : "Открыть этот экран отдельно";
+        find("#counter").textContent = index + 1 + " из " + chapters.length;
+        find("#prev").disabled = index === 0;
+        find("#prev").style.visibility = index ? "visible" : "hidden";
+        find("#next").textContent =
+          index === chapters.length - 1 ? "В начало" : "Далее";
+        document.querySelectorAll("nav button").forEach((a, i) => {
+          if (index === i) a.setAttribute("aria-current", "step");
+          else a.removeAttribute("aria-current");
+        });
+        window.scrollTo(0, 0);
+      }
+      find("#next").onclick = () => go((index + 1) % chapters.length);
+      find("#prev").onclick = () => go(Math.max(0, index - 1));
+      addEventListener("keydown", (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowRight") find("#next").click();
+        if (e.key === "ArrowLeft") find("#prev").click();
+      });
+      addEventListener("hashchange", show);
+      show();
+    </script>
+  </body>
+</html>

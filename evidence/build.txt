@@ -1,0 +1,13 @@
+
+> ux18-game-compass@1.0.0 build
+> tsc --noEmit && vite build --configLoader native
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 7 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 1.94 kB │ gzip: 0.91 kB
+dist/assets/index-DoBDR9rw.css  6.31 kB │ gzip: 2.15 kB
+dist/assets/index-DWx5hcPe.js   9.78 kB │ gzip: 4.16 kB │ map: 27.18 kB
+✓ built in 382ms
